@@ -1,5 +1,5 @@
-/* Дилеры и закрепление менеджеров из Google Sheets; обновлено 27.11.2026. */
-window.UMO_DEALERS_UPDATED = "27.11.2026";
+/* Дилеры и закрепление менеджеров из Google Sheets; обновлено 30.11.2026. */
+window.UMO_DEALERS_UPDATED = "30.11.2026";
 window.UMO_DEALERS = Object.freeze([
   {
     "id": "U-001",
