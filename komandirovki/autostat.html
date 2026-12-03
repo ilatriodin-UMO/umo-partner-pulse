@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f7fb">
+  <title>АВТОСТАТ · UMO</title>
+  <link rel="stylesheet" href="./autostat.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="./index.html"><span class="brand-mark">U</span><span>UMO<small>КОМАНДА В ПУТИ</small></span></a>
+      <div class="side-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="./index.html#calendar"><span>▦</span> Календарь</a>
+        <a href="./index.html#history"><span>◷</span> История поездок</a>
+        <a href="./index.html#dealer-analytics"><span>◉</span> Аналитика дилеров</a>
+        <a href="./index.html#employees"><span>♙</span> Сотрудники</a>
+        <a class="active" href="./autostat.html" aria-current="page"><span>▥</span> АВТОСТАТ</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><a href="./index.html">UMO</a><span> / </span> АВТОСТАТ</div><a href="./index.html">← К командировкам</a></header>
+      <div class="content">
+        <div class="eyebrow">● АНАЛИТИКА РЫНКА</div>
+        <div class="heading"><div><h1>АВТОСТАТ</h1><p>Продажи выбранной модели и сравнение с автомобилями её сегмента.</p></div><div class="file-actions"><label class="button primary" for="data-file">Загрузить статистику JSON</label><input id="data-file" class="sr-only" type="file" accept="application/json,.json"><button id="demo-button" class="button outline" type="button">Демо-данные</button></div></div>
+        <div id="data-notice" class="notice" role="status">Показаны вымышленные данные для проверки интерфейса.</div>
+        <div id="file-error" class="notice error" role="alert" hidden></div>
+        <p class="help">Для реальной статистики выберите подготовленный JSON-файл на устройстве. После обновления страницы выберите его снова. Данные обрабатываются в браузере и не отправляются на сайт.</p>
+        <section class="panel filters" aria-labelledby="filters-title">
+          <div class="panel-heading"><div><div class="eyebrow muted">УСЛОВИЯ АНАЛИЗА</div><h2 id="filters-title">Параметры выборки</h2></div><button id="reset-filters" class="link-button" type="button">Сбросить фильтры</button></div>
+          <div class="filter-grid">
+            <label>Период<select id="period-kind"><option value="week">Неделя</option><option value="month">Месяц</option></select></label>
+            <div class="filter-field" id="week-field"><span id="week-label">Недели</span><details class="multi-select" id="week-multi"><summary aria-labelledby="week-label week-summary"><span id="week-summary"></span></summary><div class="multi-panel"><div class="multi-actions"><button type="button" data-multi-all="week">Выбрать все</button><button type="button" data-multi-clear="week">Очистить</button></div><div id="week-options" class="multi-options" role="group" aria-labelledby="week-label"></div></div></details></div>
+            <div class="filter-field" id="month-field" hidden><span id="month-label">Месяцы</span><details class="multi-select" id="month-multi"><summary aria-labelledby="month-label month-summary"><span id="month-summary"></span></summary><div class="multi-panel"><div class="multi-actions"><button type="button" data-multi-all="month">Выбрать все</button><button type="button" data-multi-clear="month">Очистить</button></div><div id="month-options" class="multi-options" role="group" aria-labelledby="month-label"></div></div></details></div>
+            <div class="filter-field"><span id="district-label">Федеральные округа</span><details class="multi-select" id="district-multi"><summary aria-labelledby="district-label district-summary"><span id="district-summary"></span></summary><div class="multi-panel"><input id="district-search" type="search" placeholder="Поиск округа" aria-label="Поиск округа"><div class="multi-actions"><button type="button" data-multi-all="district">Выбрать все</button><button type="button" data-multi-clear="district">Очистить</button></div><div id="district-options" class="multi-options" role="group" aria-labelledby="district-label"></div></div></details></div>
+            <div class="filter-field"><span id="region-label">Регионы</span><details class="multi-select" id="region-multi"><summary aria-labelledby="region-label region-summary"><span id="region-summary"></span></summary><div class="multi-panel"><input id="region-search" type="search" placeholder="Поиск региона" aria-label="Поиск региона"><div class="multi-actions"><button type="button" data-multi-all="region">Выбрать все</button><button type="button" data-multi-clear="region">Очистить</button></div><div id="region-options" class="multi-options" role="group" aria-labelledby="region-label"></div></div></details></div>
+            <label>Модель<input id="model-search" type="search" placeholder="Поиск по марке или модели" autocomplete="off"><select id="model-select" aria-label="Выберите модель"></select><span id="model-search-help" class="model-search-help"></span></label>
+          </div>
+          <fieldset class="fuel-field"><legend>Тип топлива</legend><div id="fuel-options" class="fuel-options"></div></fieldset>
+          <p class="help">Можно выбрать несколько значений в каждом списке. Если снять все отметки, данные по этому фильтру не отображаются.</p>
+          <p id="period-help" class="help"></p>
+          <p class="help">Ценовой диапазон пока не применяется: в источнике нет цен. Для сравнения используются сегмент АВТОСТАТ и выбранный тип топлива.</p>
+        </section>
+        <div class="overview" id="summary" aria-live="polite"></div>
+        <div class="chart-grid">
+          <section class="panel chart-panel" aria-labelledby="model-chart-title"><div class="eyebrow muted">ВЫБРАННАЯ МОДЕЛЬ</div><h2 id="model-chart-title">Динамика модели</h2><p id="model-chart-description" class="subtle"></p><div id="model-chart" class="chart" aria-live="polite"></div></section>
+          <section class="panel chart-panel" aria-labelledby="compare-chart-title"><div class="eyebrow muted">КОНКУРЕНТНОЕ ОКРУЖЕНИЕ</div><h2 id="compare-chart-title">Сравнение моделей</h2><p id="compare-chart-description" class="subtle"></p><div id="compare-chart" class="chart" aria-live="polite"></div><details class="compare-chooser"><summary>Выбрать модели для графика</summary><p class="help">Выбранная модель показана всегда. Изначально добавлены до пяти лидеров по продажам за выбранный период; здесь можно включить другие модели.</p><div id="compare-options" class="compare-options"></div></details></section>
+          <section class="panel chart-panel chart-wide" aria-labelledby="fuel-chart-title"><div class="eyebrow muted">СТРУКТУРА РЫНКА</div><h2 id="fuel-chart-title">Сравнение по типу топлива</h2><p class="subtle">Все модели в выбранных периоде и территории, по отмеченным типам топлива.</p><div id="fuel-chart" class="chart" aria-live="polite"></div></section>
+        </div>
+        <p class="footnote">Сравнение отражает только доступные данные выбранного периода. Недостающие недели не заменяются нулями. Загруженный JSON обрабатывается в этом браузере.</p>
+        <footer>UMO <span>·</span> Аналитика рынка</footer>
+      </div>
+    </main>
+  </div>
+  <script src="./autostat.js"></script>
+</body>
+</html>
+
